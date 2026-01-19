@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Menú para Jani</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="menu-screen">
+    <h1>Bienvenida</h1>
+
+    <ul class="menu-list">
+      <li><button onclick="openSection('fotos.html')">📸 Fotos nuestras</button></li>
+      <li><button onclick="openSection('cartas.html')">💌 Cartas que te dediqué</button></li>
+      <li><button onclick="openSection('razones.html')">❤️ 200 razones para quedarme, una para irme</button></li>
+      <li><button onclick="openSection('ramo.html')">🌹 Los ramo que te regalé</button></li>
+    </ul>
+
+    <audio id="musicPlayer" autoplay loop></audio>
+  </div>
+
+  <script>
+    // Abrir sección correspondiente
+    function openSection(page) {
+      window.location.href = page;
+    }
+
+    // Música ya está en el player
+    const songs = [
+      "music/cancion1.mp3",
+      "music/cancion2.mp3",
+      "music/cancion3.mp3"
+    ];
+
+    let currentSong = Math.floor(Math.random() * songs.length);
+    const player = document.getElementById("musicPlayer");
+    player.src = songs[currentSong];
+    player.play();
+
+    player.onended = () => {
+      currentSong = Math.floor(Math.random() * songs.length);
+      player.src = songs[currentSong];
+      player.play();
+    };
+  </script>
+
+</body>
+</html>

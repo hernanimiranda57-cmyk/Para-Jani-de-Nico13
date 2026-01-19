@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Jani</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE CANDADO -->
+  <div class="lock-screen" id="lockScreen">
+    <h1>Solo para ti</h1>
+
+    <div class="lock" id="lockIcon">🔒</div>
+
+    <input 
+      type="password" 
+      id="code" 
+      placeholder="Ingresa el código"
+    >
+
+    <button onclick="unlock()">Desbloquear</button>
+
+    <p id="error"></p>
+  </div>
+
+  <!-- MENÚ PRINCIPAL -->
+  <div id="menu" class="section" style="display:none;">
+    <h2>Menú</h2>
+    <ul class="menu-list">
+      <li onclick="showSection('fotos')">📸 Fotos nuestras</li>
+      <li onclick="showSection('cartas')">✉️ Todas las cartas</li>
+      <li onclick="showSection('razones')">❤️ 200 razones para quedarme, 1 para irme</li>
+      <li onclick="showSection('regalos')">💐 Ramo que te he regalado</li>
+    </ul>
+  </div>
+
+  <!-- SECCIÓN FOTOS -->
+  <div id="fotos" class="section" style="display:none;">
+    <h2>Nuestras fotos</h2>
+    <div class="slideshow">
+      <img id="slideImage" src="">
+    </div>
+    <div style="text-align:center; margin-top: 10px;">
+      <button onclick="prevPhoto()">&#10094; Anterior</button>
+      <button onclick="nextPhoto()">Siguiente &#10095;</button>
+    </div>
+    <button onclick="backToMenu()" style="margin-top: 20px;">Volver al menú</button>
+  </div>
+
+  <!-- POPUP FOTOS -->
+  <div id="photoPopup" class="popup" style="display:none;">
+    <span class="closePopup" onclick="closePopup()">&times;</span>
+    <button class="prev" onclick="prevPhoto()">&#10094;</button>
+    <img id="popupImage" src="">
+    <button class="next" onclick="nextPhoto()">&#10095;</button>
+  </div>
+
+  <!-- SECCIÓN CARTAS -->
+  <div id="cartas" class="section" style="display:none;">
+    <h2>Todas las cartas que te dediqué</h2>
+    <div class="slideshow cartas-slideshow">
+      <div id="slideCard" class="slideCard"></div>
+    </div>
+    <div style="text-align:center; margin-top: 10px;">
+      <button onclick="prevCard()">&#10094; Anterior</button>
+      <button onclick="nextCard()">Siguiente &#10095;</button>
+    </div>
+    <button onclick="backToMenu()" style="margin-top: 20px;">Volver al menú</button>
+  </div>
+
+  <!-- SECCIÓN 200 RAZONES -->
+<div id="razones" class="section" style="display:none;">
+  <h2>200 razones para quedarme</h2>
+  <div class="slideshow razones-slideshow">
+    <div id="slideRazon" class="slideRazon"></div>
+  </div>
+  <div style="text-align:center; margin-top: 10px;">
+    <button onclick="prevRazon()">&#10094; Anterior</button>
+    <button onclick="nextRazon()">Siguiente &#10095;</button>
+  </div>
+  <button onclick="backToMenu()" style="margin-top: 20px;">Volver al menú</button>
+</div>
+
+  <!-- SECCIÓN RAMOS -->
+  <div id="regalos" class="section" style="display:none;">
+    <h2>Ramo que te he regalado</h2>
+    <div class="slideshow">
+      <img id="slideRamo" src="">
+    </div>
+    <div style="text-align:center; margin-top: 10px;">
+      <button onclick="prevRamo()">&#10094; Anterior</button>
+      <button onclick="nextRamo()">Siguiente &#10095;</button>
+    </div>
+    <button onclick="backToMenu()" style="margin-top: 20px;">Volver al menú</button>
+  </div>
+
+  <audio id="musicPlayer"></audio>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
